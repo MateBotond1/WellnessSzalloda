@@ -26,11 +26,11 @@ namespace WellnessSzalloda
         {
             int szobadij = 0;
             int wellnesscsomag = 0;
-            double kedvezmeny = 1;
+            double kedvezmeny = 1.0;
             
-            if (SzobaTipus == "STANDARD") { szobadij = 22000; }
-            else { szobadij = 38000; }
-            if (WellnessCsomag == true) { szobadij = EjszakakSzama * VendegekSzama * 4500; }
+            if (SzobaTipus == "STANDARD") { szobadij = 22000*EjszakakSzama; }
+            else { szobadij = 38000*EjszakakSzama; }
+            if (WellnessCsomag == true) { wellnesscsomag = EjszakakSzama * VendegekSzama * 4500; }
             if (EjszakakSzama >= 5) { kedvezmeny = 0.9; }
             return (szobadij+wellnesscsomag)*kedvezmeny;
         }
